@@ -1,0 +1,13 @@
+vault_address     = "https://<cluster>.vault.<id>.aws.hashicorp.cloud:8200"
+github_repository = "<org>/<repo>"
+
+# HCP Vault admin token (optional). Leave out to use the VAULT_TOKEN environment variable.
+# HCP portal → cluster → Generate token. Expires after about 6 hours.
+# vault_token = "hvs...."
+
+# Optional overrides
+# vault_namespace       = "admin"   # provider namespace (HCP Vault Dedicated)
+# vault_child_namespace = "cicd"    # created by Terraform; the demo lives in admin/cicd
+# github_ref      = "refs/heads/main"
+# demo_username         = "svc-demo-app"
+# demo_secret_version   = 1         # increase to rotate the API key
