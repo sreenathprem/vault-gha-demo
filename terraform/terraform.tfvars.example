@@ -1,8 +1,7 @@
-vault_address     = "https://<cluster>.vault.<id>.aws.hashicorp.cloud:8200"
+vault_address     = "https://vault-url.com"
 github_repository = "<org>/<repo>"
 
 # HCP Vault admin token (optional). Leave out to use the VAULT_TOKEN environment variable.
-# HCP portal → cluster → Generate token. Expires after about 6 hours.
 # vault_token = "hvs...."
 
 # Optional overrides

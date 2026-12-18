@@ -9,7 +9,6 @@ output "secret_path" {
 }
 
 output "github_variables_commands" {
-  description = "Run these to set the repository variables the workflow reads. None of them is a secret."
   value       = <<-EOT
     gh variable set VAULT_ADDR      -R ${var.github_repository} -b '${var.vault_address}'
     gh variable set VAULT_NAMESPACE -R ${var.github_repository} -b '${local.vault_ns_full}'
