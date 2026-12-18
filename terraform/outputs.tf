@@ -8,9 +8,9 @@ output "secret_path" {
   value       = "${vault_mount.kv.path}/${vault_kv_secret_v2.demo_app.name}"
 }
 
-output "github_variables_commands" {
+output "github_settings_commands" {
   value       = <<-EOT
-    gh variable set VAULT_ADDR      -R ${var.github_repository} -b '${var.vault_address}'
+    gh secret set   VAULT_ADDR      -R ${var.github_repository} -b '${var.vault_address}'
     gh variable set VAULT_NAMESPACE -R ${var.github_repository} -b '${local.vault_ns_full}'
   EOT
 }

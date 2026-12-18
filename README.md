@@ -1,6 +1,6 @@
 # GitHub Actions + HCP Vault: static secret with GitHub OIDC login
 
-A GitHub Actions pipeline reads a service account's API key from HCP Vault. It logs in with the identity token GitHub gives every run, so the repository stores no secrets, and only one repository and branch can read the key. When the key is rotated in Vault, the next run gets the new value without any change to the repository.
+A GitHub Actions pipeline reads a service account's API key from HCP Vault. It logs in with the identity token GitHub gives every run, so the repository stores no credentials, and only one repository and branch can read the key. When the key is rotated in Vault, the next run gets the new value without any change to the repository.
 
 ```mermaid
 sequenceDiagram
@@ -49,12 +49,12 @@ You need an HCP Vault Dedicated cluster with a public endpoint and a repository 
    terraform init && terraform apply
    ```
 
-3. **Set the repository variables.** These are plain variables, not secrets: `VAULT_ADDR`, and `VAULT_NAMESPACE` = `admin/cicd`. Terraform prints the commands:
+3. **Set the repository secret and variable.** `VAULT_ADDR` is a repository secret. It isn't a credential, but as a secret GitHub masks the cluster address in the run logs, which matters if the repository is public. `VAULT_NAMESPACE` = `admin/cicd` is a plain variable. Terraform prints the commands:
    ```sh
    gh auth login
-   terraform output -raw github_variables_commands | sh
+   terraform output -raw github_settings_commands | sh
    ```
-   Or add them under **Settings → Secrets and variables → Actions → Variables**. If your runners use a label other than `ubuntu-latest`, also set `RUNNER_LABEL`.
+   Or add them under **Settings → Secrets and variables → Actions** (`VAULT_ADDR` on the **Secrets** tab, `VAULT_NAMESPACE` on the **Variables** tab). If your runners use a label other than `ubuntu-latest`, also set the variable `RUNNER_LABEL`.
 
 4. **Push this folder** to the repository's `main` branch. The workflow runs on push, or start it from the Actions tab.
 

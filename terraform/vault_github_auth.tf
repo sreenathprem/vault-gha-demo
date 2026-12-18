@@ -1,5 +1,5 @@
 # Who may read the secret: GitHub Actions runs prove their identity with a
-# GitHub-signed OIDC token. Nothing is stored in GitHub.
+# GitHub-signed OIDC token. No credentials are stored in GitHub.
 
 locals {
   # The OIDC issuer for GitHub Actions on github.com.
